@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/Happy-birthday-web.html"
+    }
+  ]
+}
