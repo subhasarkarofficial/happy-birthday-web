@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #fceabb 0%, #f8b500 100%);
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+            position: fixed;
+            width: 100%;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            z-index: 10;
+            max-width: 320px;
+            transition: transform 0.3s ease;
+        }
+
+        h1 { color: #e91e63; margin-bottom: 0.5rem; }
+        
+        .btn {
+            background: #e91e63;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 15px;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        /* --- Mail Overlay --- */
+        #mail-overlay {
+            display: none; 
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .mailbox-icon {
+            font-size: 60px;
+            margin-bottom: -5px;
+            z-index: 102;
+            animation: bounce 1s infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-10px); }
+        }
+
+        .mail-paper {
+            background: #fffef0; 
+            padding: 30px 25px;
+            width: 80%;
+            max-width: 400px;
+            border-radius: 10px;
+            /* Restoring the airmail border look */
+            border: 8px solid transparent;
+            border-image: repeating-linear-gradient(135deg, #ff4b4b 0, #ff4b4b 15px, transparent 15px, transparent 30px, #4b7bff 30px, #4b7bff 45px, transparent 45px, transparent 60px) 10;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            position: relative;
+            color: #333;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            text-align: left;
+            opacity: 0;
+            /* Restored the Slide-Up Animation */
+            transform: translateY(100px);
+            animation: slideUp 0.6s ease-out forwards;
+        }
+
+        @keyframes slideUp {
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 5px;
+            right: 12px;
+            cursor: pointer;
+            font-size: 24px;
+            color: #e91e63;
+            font-weight: bold;
+        }
+
+        /* Floating elements */
+        .floating {
+            position: absolute;
+            bottom: -50px;
+            pointer-events: none;
+            z-index: 101;
+            animation: floatUp linear forwards;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-110vh); opacity: 0; }
+        }
+
+        #confetti-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="card">
+        <div id="image-container">
+            <img src="https://i.ibb.co/1Js8JqtR/IMG-20260212-145929919-HDR-PORTRAIT.jpg" alt="Birthday Person" style="border-radius: 50%; width: 120px; height: 120px; border: 3px solid #f8b500; object-fit: cover;">
+        </div>
+        <h1>Happy Birthday! 🎂</h1>
+        <p>🎉 Wishing you a many many happy returns of the day 🎉</p>
+        <button class="btn" onclick="celebrate()">Click for a Surprise!</button>
+    </div>
+
+    <div id="mail-overlay" onclick="closeMail()">
+        <div class="mailbox-icon">📫</div>
+        <div class="mail-paper" onclick="event.stopPropagation()">
+            <span class="close-btn" onclick="closeMail()">&times;</span>
+            <p>
+                <strong>Happy Birthday my dear di 💖,</strong><br><br>
+                Many many happy returns of the day dear 🎉, I wish all your dreams come true very soon.<br><br>
+                You are not just my sister you are my biggest happiness. May your life always be filled with love, smiles and success. I’m so lucky to have you in my life 💕✨<br><br>
+                ⭐ I love you entire of my life. <br>
+                😊 Keep smiling always because you look like an angel when you smile.
+            </p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script>
+        function createFloatingElement(emoji) {
+            const el = document.createElement('div');
+            el.className = 'floating';
+            el.innerHTML = emoji;
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            const duration = (Math.random() * 2 + 3);
+            el.style.animationDuration = duration + 's';
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), duration * 1000);
+        }
+
+        function celebrate() {
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#ff4081', '#ffeb3b', '#2196f3']
+            });
+
+            for(let i=0; i<15; i++) {
+                setTimeout(() => {
+                    createFloatingElement(Math.random() > 0.5 ? '💖' : '🫧');
+                }, i * 150);
+            }
+
+            setTimeout(() => {
+                document.getElementById('mail-overlay').style.display = 'flex';
+            }, 400);
+        }
+
+        function closeMail() {
+            document.getElementById('mail-overlay').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
